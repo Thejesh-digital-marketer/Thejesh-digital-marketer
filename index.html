@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thejesh · Digital Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --blue-500: #3B82F6;
+    --blue-400: #60A5FA;
+    --blue-300: #93C5FD;
+    --blue-100: #DBEAFE;
+
+    --bg:        #0A0E1A;
+    --bg-card:   #111827;
+    --bg-hover:  #1a2236;
+    --border:    rgba(59,130,246,0.15);
+    --border-s:  rgba(59,130,246,0.35);
+    --text:      #F1F5F9;
+    --muted:     #94A3B8;
+    --accent:    var(--blue-500);
+    --accent-lt: var(--blue-400);
+    --glow:      rgba(59,130,246,0.25);
+  }
+  [data-theme="light"] {
+    --bg:       #F8FAFF;
+    --bg-card:  #FFFFFF;
+    --bg-hover: #EFF6FF;
+    --border:   rgba(59,130,246,0.18);
+    --border-s: rgba(59,130,246,0.4);
+    --text:     #0F172A;
+    --muted:    #475569;
+    --glow:     rgba(59,130,246,0.15);
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    background: rgba(10,14,26,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  [data-theme="light"] nav { background: rgba(248,250,255,0.8); }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+  /* theme toggle */
+  .theme-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--border);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: border-color 0.2s, background 0.2s;
+  }
+  .theme-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+  .nav-cta {
+    padding: 0.45rem 1.1rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .burger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .burger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  /* ── LAYOUT ── */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+  .section-title em { color: var(--accent); font-style: normal; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--blue-500); top: -10%; right: -5%; }
+  .orb-2 { width: 300px; height: 300px; background: var(--blue-300); bottom: 5%; left: -5%; opacity: 0.15; }
+
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid var(--border-s);
+    border-radius: 100px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem; font-weight: 500; color: var(--blue-400);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--blue-400);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.75rem 1.8rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600; font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 var(--glow);
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 25px var(--glow); }
+  .btn-ghost {
+    padding: 0.75rem 1.8rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-s);
+    border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--bg-hover); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; font-weight: 500; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg-card); }
+  [data-theme="light"] #skills { background: #EFF6FF; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+  .skill-pill {
+    padding: 0.6rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--muted);
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  [data-theme="light"] .skill-pill { background: #fff; }
+  .skill-pill:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 11px; top: 8px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .timeline-dot {
+    position: absolute; left: 0; top: 6px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg-card); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot::after {
+    content: ''; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .timeline-card:hover { border-color: var(--border-s); transform: translateX(4px); }
+  [data-theme="light"] .timeline-card { background: #fff; }
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+  .timeline-company { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
+  .timeline-duration { color: var(--muted); font-size: 0.78rem; margin-top: 0.2rem; margin-bottom: 1rem; }
+  .timeline-achievements { padding-left: 0; }
+  .timeline-achievements li {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .timeline-achievements li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg-card); }
+  [data-theme="light"] #projects { background: #EFF6FF; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+  [data-theme="light"] .project-card { background: #fff; }
+  .project-card:hover {
+    border-color: var(--border-s);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px var(--glow);
+  }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(59,130,246,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; flex: 1; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--accent); font-size: 0.8rem; font-weight: 600;
+    margin-top: 1.2rem;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color 0.2s;
+    max-width: 600px;
+  }
+  [data-theme="light"] .edu-card { background: #fff; }
+  .edu-card:hover { border-color: var(--border-s); }
+  .edu-icon {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(59,130,246,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .edu-college { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
+  .edu-year { color: var(--muted); font-size: 0.78rem; margin-top: 0.3rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg-card); }
+  [data-theme="light"] #contact { background: #EFF6FF; }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.04em;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .contact-subtitle { color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.88rem; font-weight: 500;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  [data-theme="light"] .contact-link { background: #fff; }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); background: var(--bg-hover); }
+  .contact-link-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; gap: 1.2rem; }
+    .nav-links.open { display: flex; position: absolute; top: 60px; left: 0; right: 0;
+      background: var(--bg-card); padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border); }
+    nav { flex-wrap: wrap; position: fixed; }
+    .burger { display: flex; }
+    .nav-cta { display: none; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; }
+    * { animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">T<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+    <a href="mailto:tejeshteja36@gmail.com" class="nav-cta">Hire Me</a>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1 class="hero-name">Thejesh</h1>
+    <div class="hero-title">Digital Marketer</div>
+    <p class="hero-desc">
+      I'm a Digital Marketing Fresher with hands-on internship experience in SEO, Google Ads, Meta Ads, GA4, and Social Media Marketing. Passionate about data-driven strategies that grow businesses online.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get In Touch ↗</a>
+      <a href="#projects" class="btn-ghost">View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Core Skills</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>mo</span></div>
+        <div class="stat-label">Internship</div>
+      </div>
+      <div>
+        <div class="stat-num">2<span>+</span></div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">What I Know</div>
+    <h2 class="section-title reveal reveal-delay-1">Skills &amp; <em>Tools</em></h2>
+    <div class="skills-grid">
+      <div class="skill-pill reveal">SEO</div>
+      <div class="skill-pill reveal reveal-delay-1">On-Page SEO</div>
+      <div class="skill-pill reveal reveal-delay-1">Off-Page SEO</div>
+      <div class="skill-pill reveal reveal-delay-2">Google Ads</div>
+      <div class="skill-pill reveal reveal-delay-2">Meta Ads</div>
+      <div class="skill-pill reveal reveal-delay-2">Google Analytics 4</div>
+      <div class="skill-pill reveal reveal-delay-3">Google Search Console</div>
+      <div class="skill-pill reveal reveal-delay-3">Social Media Marketing</div>
+      <div class="skill-pill reveal reveal-delay-3">Keyword Research</div>
+      <div class="skill-pill reveal reveal-delay-4">Content Strategy</div>
+      <div class="skill-pill reveal reveal-delay-4">Canva</div>
+      <div class="skill-pill reveal reveal-delay-4">WordPress</div>
+      <div class="skill-pill reveal reveal-delay-4">Google Tag Manager</div>
+      <div class="skill-pill reveal reveal-delay-4">Performance Marketing</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label reveal">Where I've Worked</div>
+    <h2 class="section-title reveal reveal-delay-1">Work <em>Experience</em></h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-role">Digital Marketing Intern</div>
+          <div class="timeline-company">Digital Marketing Internship</div>
+          <div class="timeline-duration">Jan 2026 – Apr 2026 · 3 months · Bangalore</div>
+          <ul class="timeline-achievements">
+            <li>Executed SEO audits and implemented on-page optimizations including keyword mapping, meta tags, and content improvements to boost organic search visibility.</li>
+            <li>Managed and monitored Google Ads and Meta Ads campaigns, tracking performance via GA4 and Google Search Console to optimize ROI.</li>
+            <li>Developed and executed social media content strategies, increasing engagement through data-driven content planning and performance analysis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">What I've Built</div>
+    <h2 class="section-title reveal reveal-delay-1">GitHub <em>Projects</em></h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-icon">📁</div>
+        <div class="project-name">Digital Marketing Portfolio</div>
+        <div class="project-desc">A comprehensive portfolio repository showcasing internship projects, SEO optimization work, PPC campaign planning, social media strategies, content marketing examples, and website analytics reports.</div>
+        <a href="https://github.com/Thejesh-digital-marketer/Thejesh-digital-marketer" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-icon">🔍</div>
+        <div class="project-name">Keyword Research</div>
+        <div class="project-desc">A dedicated repository containing detailed keyword research methodologies, competitor analysis, search volume data, long-tail keyword identification, and SEO content mapping for real-world campaigns.</div>
+        <a href="https://github.com/Thejesh-digital-marketer/Keyword-Research-" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-icon">📈</div>
+        <div class="project-name">SEO Optimization</div>
+        <div class="project-desc">Hands-on SEO project covering on-page optimization, technical SEO audits, schema markup, site speed improvements, and search console performance monitoring to improve organic rankings.</div>
+        <a href="https://github.com/Thejesh-digital-marketer" target="_blank" rel="noopener" class="project-link">Explore Profile →</a>
+      </div>
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-icon">📣</div>
+        <div class="project-name">Performance Marketing Campaigns</div>
+        <div class="project-desc">Google Ads and Meta Ads campaign management documentation including audience targeting, budget allocation, A/B testing frameworks, conversion tracking setup, and performance reporting.</div>
+        <a href="https://github.com/Thejesh-digital-marketer" target="_blank" rel="noopener" class="project-link">Explore Profile →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label reveal">Academic Background</div>
+    <h2 class="section-title reveal reveal-delay-1"><em>Education</em></h2>
+    <div class="edu-card reveal reveal-delay-2">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+        <div class="edu-college">Government Degree College, Puttur, Andhra Pradesh</div>
+        <div class="edu-year">2021 – 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="reveal">
+        <div class="section-label">Let's Talk</div>
+        <div class="contact-title">Open to<br /><em style="color:var(--accent);font-style:normal">opportunities.</em></div>
+        <p class="contact-subtitle">
+          I'm actively looking for digital marketing roles where I can apply my skills in SEO, paid ads, and analytics to drive real growth. Let's connect!
+        </p>
+        <a href="mailto:tejeshteja36@gmail.com" class="btn-primary">Send an Email ↗</a>
+      </div>
+      <div class="contact-links reveal reveal-delay-2">
+        <a href="mailto:tejeshteja36@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          tejeshteja36@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/thejeshdigitalmarketer/" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-icon">💼</span>
+          linkedin.com/in/thejeshdigitalmarketer
+        </a>
+        <a href="https://github.com/Thejesh-digital-marketer" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-icon">🐙</span>
+          github.com/Thejesh-digital-marketer
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <span class="contact-link-icon">📍</span>
+          Bangalore, India
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Thejesh · Digital Marketer · Bangalore</p>
+  <p>Built with ❤️ &amp; <a href="https://claude.ai">Claude</a></p>
+</footer>
+
+<script>
+// ── THEME TOGGLE ──
+const themeBtn = document.getElementById('themeBtn');
+const html = document.documentElement;
+let dark = true;
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.textContent = dark ? '🌙' : '☀️';
+});
+
+// ── BURGER ──
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── STICKY NAV SHADOW ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 30
+    ? '0 4px 30px rgba(0,0,0,0.25)' : 'none';
+});
+</script>
+</body>
+</html>
